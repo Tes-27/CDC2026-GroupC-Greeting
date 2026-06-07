@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0E1B2E" />
+<title>ลงทะเบียนสมาชิก · คอร์สลงทุน 6 เดือน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Anuphan:wght@300;400;500;600;700&family=Bai+Jamjuree:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   CONFIG — สำหรับ deploy บน GitHub Pages
+   1) ใส่ ENDPOINT ในแท็ก <script> ด้านล่าง
+   2) ตั้ง REVIEW = false  เพื่อซ่อนแถบรีวิว (ดู <script>)
+   3) ตั้ง DEFAULT_THEME = 'a' | 'b' | 'c' เลือกทิศทางที่ชอบ
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font:'Anuphan',sans-serif; --font-head:'Anuphan',sans-serif;
+  --bg:#EEF5F1; --surface:#fff; --surface-2:#F1F8F4; --border:#E0EBE5;
+  --ink:#14302A; --muted:#5E7A70; --faint:#90A89E;
+  --primary:#11A06B; --primary-ink:#fff; --accent:#11A06B; --accent-soft:#D9F1E5;
+  --tag-bg:#F4F8F6; --tag-border:#DDEAE3; --tag-ink:#2E4D43;
+  --tag-sel-bg:#13A773; --tag-sel-border:#13A773; --tag-sel-ink:#fff;
+  --radius:18px; --radius-tag:999px; --radius-card:24px; --radius-input:14px;
+  --shadow-card:0 2px 4px rgba(20,48,42,.04),0 14px 34px rgba(17,160,107,.07);
+  --shadow-pop:0 10px 30px rgba(20,48,42,.14);
+  --hero-bg:transparent; --hero-ink:#14302A; --hero-sub:#5E7A70; --hero-accent:#11A06B;
+  --ring:rgba(17,160,107,.18);
+  --label-spacing:.01em; --label-transform:none; --label-weight:600;
+}
+
+/* ---------- Theme A — Quiet Premium ---------- */
+[data-theme="a"]{
+  --font:'IBM Plex Sans Thai',sans-serif; --font-head:'IBM Plex Sans Thai',sans-serif;
+  --bg:#F6F8FB; --surface:#fff; --surface-2:#F4F6FA; --border:#E6EBF1;
+  --ink:#0E1B2E; --muted:#5C6B82; --faint:#8A98AD;
+  --primary:#0E1B2E; --primary-ink:#fff; --accent:#0F7A5A; --accent-soft:#E4F1EC;
+  --tag-bg:#fff; --tag-border:#DDE4EC; --tag-ink:#3C4A5E;
+  --tag-sel-bg:#0E1B2E; --tag-sel-border:#0E1B2E; --tag-sel-ink:#fff;
+  --radius:12px; --radius-tag:9px; --radius-card:16px; --radius-input:11px;
+  --shadow-card:0 1px 2px rgba(14,27,46,.04),0 8px 24px rgba(14,27,46,.05);
+  --shadow-pop:0 12px 30px rgba(14,27,46,.12);
+  --hero-bg:transparent; --hero-ink:#0E1B2E; --hero-sub:#5C6B82; --hero-accent:#0F7A5A;
+  --ring:rgba(15,122,90,.16);
+  --label-spacing:.08em; --label-transform:uppercase; --label-weight:600;
+}
+/* ---------- Theme B — Friendly (default vars above) ---------- */
+[data-theme="b"]{}
+/* ---------- Theme C — Bold Modern ---------- */
+[data-theme="c"]{
+  --font:'Anuphan',sans-serif; --font-head:'Bai Jamjuree',sans-serif;
+  --bg:#F4F6FA; --surface:#fff; --surface-2:#F3F6FB; --border:#E7ECF3;
+  --ink:#0A1530; --muted:#56627A; --faint:#8893A8;
+  --primary:#0A1530; --primary-ink:#fff; --accent:#06C281; --accent-soft:#DDF6EC;
+  --tag-bg:#fff; --tag-border:#E1E7EF; --tag-ink:#39455C;
+  --tag-sel-bg:#0A1530; --tag-sel-border:#0A1530; --tag-sel-ink:#fff;
+  --radius:14px; --radius-tag:10px; --radius-card:18px; --radius-input:12px;
+  --shadow-card:0 1px 2px rgba(10,21,48,.05),0 12px 30px rgba(10,21,48,.07);
+  --shadow-pop:0 14px 34px rgba(10,21,48,.16);
+  --hero-bg:#0A1530; --hero-ink:#fff; --hero-sub:#9FB0C9; --hero-accent:#06E08F;
+  --ring:rgba(6,194,129,.22);
+  --label-spacing:.04em; --label-transform:none; --label-weight:700;
+}
+
+html,body{height:100%}
+body{
+  font-family:var(--font); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  line-height:1.5; letter-spacing:-.003em;
+}
+
+/* ===== Review chrome (ซ่อนได้เมื่อ deploy) ===== */
+#review{
+  position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86);
+  backdrop-filter:saturate(160%) blur(12px); border-bottom:1px solid #E7EBF1;
+  font-family:'IBM Plex Sans Thai',sans-serif;
+}
+.review-inner{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.review-grp{display:flex;align-items:center;gap:8px}
+.review-grp>span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A98AD}
+.seg{display:inline-flex;background:#EEF1F6;border-radius:11px;padding:3px}
+.seg button{
+  border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:600;
+  color:#56627A;padding:6px 13px;border-radius:8px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.seg button.on{background:#fff;color:#0A1530;box-shadow:0 1px 2px rgba(10,21,48,.12)}
+.review-note{font-size:12px;color:#9AA6B8;margin-left:auto}
+body.deploy #review{display:none}
+
+/* ===== Review stage (เฉพาะตอนรีวิว → ใส่กรอบมือถือบน desktop) ===== */
+#stage{min-height:100vh}
+body.reviewing #stage{padding:26px 16px 60px;display:flex;justify-content:center;background:
+  radial-gradient(120% 80% at 50% -10%, #fff 0%, #EDF1F6 60%, #E7ECF3 100%);}
+.device{width:100%}
+body.reviewing .device{
+  max-width:412px;background:var(--surface);border-radius:42px;overflow:hidden;
+  box-shadow:0 2px 6px rgba(14,27,46,.10),0 40px 80px -28px rgba(14,27,46,.42);
+  border:1px solid rgba(14,27,46,.06); position:relative; align-self:flex-start;
+}
+body.reviewing .device::before{ /* notch */
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:128px;height:26px;background:#0A1530;border-radius:0 0 16px 16px;z-index:40;opacity:.92;
+}
+.scroll{background:var(--bg)}
+body.reviewing .scroll{height:760px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{width:0}
+
+/* ===== App layout ===== */
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.pad{padding:0 18px}
+
+/* ---- Hero ---- */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:34px 22px 26px;position:relative;overflow:hidden}
+body.reviewing .hero{padding-top:40px}
+.hero .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-accent);display:flex;align-items:center;gap:7px}
+.hero h1{font-family:var(--font-head);font-size:27px;line-height:1.18;font-weight:700;margin-top:12px;letter-spacing:-.02em}
+[data-theme="a"] .hero h1{font-weight:600}
+.hero p{margin-top:10px;font-size:14.5px;color:var(--hero-sub);max-width:34ch}
+.hero .crest{position:absolute;right:-30px;top:-30px;width:180px;height:180px;opacity:.5;pointer-events:none}
+[data-theme="c"] .hero .crest{opacity:.9}
+
+/* ---- Progress ---- */
+.progress-wrap{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);padding:11px 18px 11px}
+body.reviewing .progress-wrap{top:0}
+.progress-row{display:flex;align-items:center;gap:11px}
+.progress-track{flex:1;height:7px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#7CE0B6));border-radius:999px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.progress-pct{font-size:12.5px;font-weight:700;color:var(--accent);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.progress-label{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:500}
+
+/* ---- Section card ---- */
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);margin:0 14px 14px;padding:18px 16px 19px;scroll-margin-top:90px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex-shrink:0}
+[data-theme="a"] .sec-ico{border-radius:10px}
+[data-theme="b"] .sec-ico{border-radius:14px}
+.sec-ico svg{width:22px;height:22px}
+.sec-titles{flex:1;min-width:0}
+.sec-step{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.sec-title{font-family:var(--font-head);font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+[data-theme="a"] .sec-title{font-weight:600}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:9px;margin-bottom:2px}
+
+/* ---- Field ---- */
+.field{margin-top:15px}
+.field:first-child{margin-top:0}
+.flabel{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;font-size:12.5px;font-weight:var(--label-weight);letter-spacing:var(--label-spacing);text-transform:var(--label-transform);color:var(--ink);margin-bottom:8px}
+.flabel .opt{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint);white-space:nowrap}
+.flabel .req{color:var(--accent);font-size:13px;line-height:1}
+.input,.textarea{
+  width:100%;font-family:inherit;font-size:15.5px;color:var(--ink);background:var(--surface);
+  border:1.5px solid var(--border);border-radius:var(--radius-input);padding:13px 14px;transition:.16s;
+  -webkit-appearance:none;
+}
+.input::placeholder,.textarea::placeholder{color:var(--faint)}
+.input:focus,.textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+.textarea{resize:vertical;min-height:84px;line-height:1.55}
+.input-ico{position:relative}
+.input-ico svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint);pointer-events:none}
+.input-ico .input{padding-left:42px}
+.field.invalid .input{border-color:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.13)}
+.field-err{font-size:12px;color:#E5484D;margin-top:7px;font-weight:500;display:none;align-items:center;gap:5px}
+.field.invalid .field-err{display:flex}
+
+/* ---- Tags ---- */
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-family:inherit;font-size:14px;font-weight:500;color:var(--tag-ink);
+  background:var(--tag-bg);border:1.5px solid var(--tag-border);border-radius:var(--radius-tag);
+  padding:9px 15px;cursor:pointer;transition:transform .14s cubic-bezier(.34,1.56,.64,1);
+  display:inline-flex;align-items:center;gap:6px;user-select:none;-webkit-tap-highlight-color:transparent;line-height:1.1;
+}
+.tag:active{transform:scale(.94)}
+.tag .chk{width:0;overflow:hidden;display:inline-flex;align-items:center}
+.tag.sel{background:var(--tag-sel-bg);border-color:var(--tag-sel-border);color:var(--tag-sel-ink);font-weight:600}
+.tag.sel .chk{width:15px}
+.tag.sel svg{width:14px;height:14px}
+[data-theme="c"] .tag.sel{box-shadow:0 0 0 1.5px var(--tag-sel-border),0 0 0 4px var(--ring)}
+.tag.pop{animation:tagpop .34s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tagpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.tag.custom{position:relative}
+.tag.custom .rm{margin-left:2px;opacity:.7;display:inline-flex}
+.tag-add{display:flex;gap:8px;margin-top:10px}
+.tag-add input{
+  flex:1;font-family:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);
+  border:1.5px dashed var(--tag-border);border-radius:var(--radius-tag);padding:9px 14px;transition:.16s;
+}
+.tag-add input::placeholder{color:var(--faint)}
+.tag-add input:focus{outline:none;border-style:solid;border-color:var(--accent);background:var(--surface)}
+.tag-add button{
+  flex-shrink:0;width:42px;border:1.5px solid var(--tag-border);background:var(--surface);border-radius:var(--radius-tag);
+  color:var(--accent);cursor:pointer;display:grid;place-items:center;transition:.16s;
+}
+.tag-add button:hover{background:var(--accent-soft);border-color:var(--accent)}
+.tag-add button:active{transform:scale(.92)}
+.tag-add button svg{width:20px;height:20px}
+
+/* selected count chip */
+.count-chip{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:999px;margin-left:auto;font-variant-numeric:tabular-nums;transition:.2s;opacity:0;transform:scale(.8)}
+.count-chip.show{opacity:1;transform:scale(1)}
+
+/* ---- Submit (sticky) ---- */
+.foot{position:sticky;bottom:0;z-index:25;background:linear-gradient(180deg,transparent,var(--bg) 26%);padding:14px 16px calc(16px + env(safe-area-inset-bottom));margin-top:6px}
+.btn{
+  width:100%;font-family:var(--font-head);font-size:16.5px;font-weight:700;letter-spacing:-.01em;
+  color:var(--primary-ink);background:var(--primary);border:0;border-radius:var(--radius-input);
+  padding:16px;cursor:pointer;transition:transform .16s,box-shadow .2s,opacity .2s;
+  display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 22px -6px color-mix(in srgb,var(--primary) 55%,transparent);
+  position:relative;overflow:hidden;
+}
+[data-theme="a"] .btn,[data-theme="b"] .btn{font-weight:600}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn:disabled{cursor:default}
+.btn.loading{color:transparent}
+.btn .spin{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.btn.loading .spin{display:flex}
+.btn.loading .lbl{opacity:0}
+.spin svg{width:24px;height:24px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-hint{text-align:center;font-size:11.5px;color:var(--faint);margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-hint svg{width:13px;height:13px}
+
+/* ---- Success / Error overlay ---- */
+.screen{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 26px}
+body:not(.reviewing) .screen{position:fixed}
+.screen.show{display:flex;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.badge{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin-bottom:24px;position:relative}
+.badge.ok{background:var(--accent-soft)}
+.badge.err{background:#FDE7E7}
+.badge svg{width:52px;height:52px}
+.check-c{stroke:var(--accent);stroke-width:7;fill:none;stroke-dasharray:283;stroke-dashoffset:283;animation:draw .6s .1s ease forwards}
+.check-p{stroke:var(--accent);stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.badge.ok::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ring 1s .3s ease forwards}
+@keyframes ring{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.18);opacity:0}}
+.screen h2{font-family:var(--font-head);font-size:25px;font-weight:700;letter-spacing:-.02em}
+[data-theme="a"] .screen h2{font-weight:600}
+.screen p{font-size:15px;color:var(--muted);margin-top:12px;max-width:30ch}
+.screen .actions{margin-top:30px;display:flex;flex-direction:column;gap:11px;width:100%;max-width:300px}
+.btn-ghost{width:100%;font-family:var(--font-head);font-size:15.5px;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-input);padding:14px;cursor:pointer;transition:.16s}
+.btn-ghost:active{transform:scale(.99)}
+.saved-note{margin-top:18px;font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.saved-note svg{width:15px;height:15px;color:var(--accent);flex-shrink:0}
+
+/* confetti canvas */
+#confetti{position:absolute;inset:0;z-index:61;pointer-events:none;display:none}
+body:not(.reviewing) #confetti{position:fixed}
+
+/* footer credit */
+.credit{text-align:center;font-size:11.5px;color:var(--faint);padding:18px 16px 30px}
+
+@media (min-width:560px){
+  body:not(.reviewing) .app{margin:0 auto}
+}
+</style>
+</head>
+<body class="reviewing" data-theme="a">
+
+<!-- ===================== REVIEW CHROME ===================== -->
+<div id="review">
+  <div class="review-inner">
+    <div class="review-grp">
+      <span>ทิศทาง</span>
+      <div class="seg" id="seg-theme">
+        <button data-t="a" class="on">A · เรียบหรู</button>
+        <button data-t="b">B · อบอุ่น</button>
+        <button data-t="c">C · โมเดิร์น</button>
+      </div>
+    </div>
+    <div class="review-grp">
+      <span>สถานะ</span>
+      <div class="seg" id="seg-state">
+        <button data-s="form" class="on">ฟอร์ม</button>
+        <button data-s="success">สำเร็จ</button>
+        <button data-s="error">ผิดพลาด</button>
+      </div>
+    </div>
+    <div class="review-note">แตะ tag เพื่อทดลองได้จริง · เลื่อนดูทั้งฟอร์ม</div>
+  </div>
+</div>
+
+<!-- ===================== APP STAGE ===================== -->
+<div id="stage">
+  <div class="device">
+    <div class="scroll" id="scroll">
+      <div class="app">
+
+        <!-- HERO -->
+        <header class="hero">
+          <svg class="crest" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M14 78 L36 50 L52 64 L86 24" stroke="var(--hero-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="86" cy="24" r="7" fill="var(--hero-accent)"/>
+            <path d="M14 86 H86" stroke="var(--hero-accent)" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+          </svg>
+          <div class="eyebrow">CDC 2026 GROUP C</div>
+          <h1>ทำความรู้จักเพื่อนร่วมรุ่น<br>ก่อนเริ่มเรียนด้วยกัน</h1>
+          <p>กรอกแนะนำตัวสั้น ๆ ครั้งเดียว เพื่อให้เราจัดกลุ่มเรียนรู้ และนัดเวลาที่ทุกคนสะดวกได้ลงตัว</p>
+        </header>
+
+        <!-- PROGRESS -->
+        <div class="progress-wrap">
+          <div class="progress-row">
+            <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+            <div class="progress-pct" id="ppct">0%</div>
+          </div>
+          <div class="progress-label" id="plabel">เริ่มจากบอกชื่อของคุณก่อนได้เลย</div>
+        </div>
+
+        <form id="form" novalidate>
+
+          <!-- SECTION 1 — ตัวตน -->
+          <section class="section" id="sec-1">
+            <div class="sec-head">
+              <div class="sec-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+              </div>
+              <div class="sec-titles">
+                <div class="sec-step">ขั้นที่ 1 · ทำความรู้จัก</div>
+                <div class="sec-title">คุณคือใคร</div>
+              </div>
+            </div>
+            <p class="sec-sub">กรอกอย่างน้อย 1 ช่อง เพื่อให้เพื่อน ๆ รู้ว่าเป็นคุณ</p>
+
+            <div class="field" id="f-line">
+              <label class="flabel" for="i-line">ชื่อในไลน์ <span class="opt">(ชื่อที่แสดงในกลุ่ม)</span></label>
+              <div class="input-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9.6 9.6 0 0 1-3-.5L4 21l1.3-3.4A8 8 0 0 1 4 11.5C4 7 7.8 3.5 12.5 3.5S21 7 21 11.5Z"/></svg>
+                <input class="input" id="i-line" type="text" autocomplete="off" placeholder="เช่น เอิร์ธ Bitcoin" />
+              </div>
+            </div>
+
+            <div class="field" id="f-name">
+              <label class="flabel" for="i-name">ชื่อเล่น / ชื่อจริง</label>
+              <div class="input-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-1c0-3 2.7-5 6-5s6 2 6 5v1"/><circle cx="10" cy="8" r="3.4"/><path d="M17 11h4M19 9v4" opacity=".5"/></svg>
+                <input class="input" id="i-name" type="text" autocomplete="off" placeholder="เช่น เอิร์ธ" />
+              </div>
+              <div class="field-err"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>ช่วยกรอกชื่อในไลน์ หรือชื่อเล่น/ชื่อจริง อย่างน้อย 1 ช่องนะ</div>
+            </div>
+          </section>
+
+          <!-- SECTION 2 — เวลา -->
+          <section class="section" id="sec-2">
+            <div class="sec-head">
+              <div class="sec-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>
+              </div>
+              <div class="sec-titles">
+                <div class="sec-step">ขั้นที่ 2 · เวลานัดเจอ</div>
+                <div class="sec-title">วันและเวลาที่สะดวก</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="flabel">วันที่สะดวก <span class="opt">เลือกได้หลายวัน</span><span class="count-chip" id="cnt-days"></span></label>
+              <div class="tags" id="g-days"></div>
+            </div>
+            <div class="field">
+              <label class="flabel">ช่วงเวลาที่สะดวก <span class="opt">เลือกได้หลายช่วง</span><span class="count-chip" id="cnt-times"></span></label>
+              <div class="tags" id="g-times"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 3 — ความรู้/ความสนใจ -->
+          <section class="section" id="sec-3">
+            <div class="sec-head">
+              <div class="sec-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2H14.5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3Z"/></svg>
+              </div>
+              <div class="sec-titles">
+                <div class="sec-step">ขั้นที่ 3 · จับคู่การเรียนรู้</div>
+                <div class="sec-title">ความถนัด & ความสนใจ</div>
+              </div>
+            </div>
+            <p class="sec-sub">ไม่ต้องเก่งก็เลือกได้ — ช่วยให้เราจับกลุ่มคนที่เสริมกันได้ดีขึ้น</p>
+
+            <div class="field">
+              <label class="flabel">ความรู้ที่มีอยู่ <span class="opt">แตะเพื่อเลือก · เพิ่มเองได้</span><span class="count-chip" id="cnt-skills"></span></label>
+              <div class="tags" id="g-skills"></div>
+              <div class="tag-add">
+                <input id="add-skills" type="text" placeholder="เพิ่มความรู้อื่น ๆ แล้วกด +" autocomplete="off" />
+                <button type="button" data-add="skills" aria-label="เพิ่ม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="flabel">อยากเรียนรู้เรื่องอะไร <span class="opt">แตะเพื่อเลือก · เพิ่มเองได้</span><span class="count-chip" id="cnt-interests"></span></label>
+              <div class="tags" id="g-interests"></div>
+              <div class="tag-add">
+                <input id="add-interests" type="text" placeholder="เพิ่มความสนใจอื่น ๆ แล้วกด +" autocomplete="off" />
+                <button type="button" data-add="interests" aria-label="เพิ่ม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4 — เล่าเพิ่ม -->
+          <section class="section" id="sec-4">
+            <div class="sec-head">
+              <div class="sec-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4 4v-4H6.5"/><path d="M8.5 8h7M8.5 11.5h4" opacity=".55"/></svg>
+              </div>
+              <div class="sec-titles">
+                <div class="sec-step">ขั้นที่ 4 · ทิ้งท้าย</div>
+                <div class="sec-title">เล่าให้เพื่อนฟังหน่อย</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="flabel">แนะนำตัวสั้น ๆ <span class="opt">ไม่บังคับ</span></label>
+              <textarea class="textarea" id="i-about" placeholder="เช่น สนใจลงทุนระยะยาว อยากหาเพื่อนแลกเปลี่ยนมุมมอง..."></textarea>
+            </div>
+            <div class="field">
+              <label class="flabel">ข้อเสนอแนะถึงกลุ่ม <span class="opt">ไม่บังคับ</span></label>
+              <textarea class="textarea" id="i-suggest" placeholder="เช่น อยากให้มีนัดเจอออฟไลน์เดือนละครั้ง"></textarea>
+            </div>
+          </section>
+
+          <!-- SUBMIT -->
+          <div class="foot">
+            <button class="btn" id="submit" type="submit">
+              <span class="lbl">ส่งข้อมูลแนะนำตัว
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;vertical-align:-3px"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </span>
+              <span class="spin"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary-ink)" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9" opacity=".9"/><path d="M12 3a9 9 0 0 1 9 9" opacity=".25"/></svg></span>
+            </button>
+            <div class="btn-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              ข้อมูลใช้ภายในกลุ่มเท่านั้น · กรอกครั้งเดียวจบ
+            </div>
+          </div>
+        </form>
+
+        <div class="credit">คอร์สลงทุน 6 เดือน · แบบฟอร์มแนะนำตัวสมาชิก</div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="screen" id="screen-success">
+        <div class="badge ok">
+          <svg viewBox="0 0 100 100"><circle class="check-c" cx="50" cy="50" r="45"/><path class="check-p" d="M30 52 L44 66 L72 36"/></svg>
+        </div>
+        <h2>ส่งเรียบร้อยแล้ว 🎉</h2>
+        <p id="success-msg">ขอบคุณที่แนะนำตัวนะ! เดี๋ยวเราจะจัดกลุ่มและนัดเวลาให้ลงตัว แล้วเจอกันในคอร์ส</p>
+        <div class="actions">
+          <button class="btn" id="again" type="button"><span class="lbl">กรอกเพิ่มอีกคน</span></button>
+        </div>
+      </div>
+
+      <!-- ERROR -->
+      <div class="screen" id="screen-error">
+        <div class="badge err">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17v.5"/></svg>
+        </div>
+        <h2>ส่งไม่สำเร็จ</h2>
+        <p>เน็ตอาจสะดุดนิดหน่อย — <b>ข้อมูลที่กรอกยังอยู่ครบ</b> ไม่หายไปไหน ลองส่งอีกครั้งได้เลย</p>
+        <div class="saved-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+          บันทึกร่างไว้ในเครื่องแล้ว
+        </div>
+        <div class="actions">
+          <button class="btn" id="retry" type="button"><span class="lbl">ลองส่งอีกครั้ง</span></button>
+          <button class="btn-ghost" id="back" type="button">กลับไปแก้ไข</button>
+        </div>
+      </div>
+
+      <canvas id="confetti"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== CONFIG ===================== */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwdNw8C57pmboLL-xr3dDthrKbb8ZDmSpt18idOnptc-mIgl1k_ye-si1BoH51tP6AENQ/exec';
+const REVIEW = false;                // <-- ตั้ง false เมื่อ deploy จริง (ซ่อนแถบรีวิว + กรอบมือถือ)
+const DEFAULT_THEME = 'a';           // <-- 'a' | 'b' | 'c'  เลือกทิศทางที่ชอบเมื่อ deploy
+
+/* ===================== DATA ===================== */
+const DATA = {
+  days:  ['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'],
+  times: ['เช้า (08-12)','บ่าย (12-17)','เย็น (17-20)','ค่ำ (20-23)'],
+  skills:['มือใหม่หมด','หุ้นไทย','หุ้น US','กองทุน','คริปโต/Bitcoin','ออปชั่น/ฟิวเจอร์ส','งบการเงิน','เทคนิคอล','พื้นฐานปัจจัย','อสังหา','ทองคำ','เศรษฐศาสตร์'],
+  interests:['พื้นฐานการลงทุน','Value Investing','Bitcoin/Self-custody','เทรดระยะสั้น','วางแผนการเงิน','Passive Income','อ่านงบการเงิน','จิตวิทยาการลงทุน','บริหารพอร์ต','ภาษี/มรดก']
+};
+const CHK = '<span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>';
+
+/* state */
+const sel = { days:new Set(), times:new Set(), skills:new Set(), interests:new Set() };
+const lists = { skills:[...DATA.skills], interests:[...DATA.interests] };
+
+const $ = s => document.querySelector(s);
+
+/* ===================== TAG GROUPS ===================== */
+function renderGroup(key){
+  const box = $('#g-'+key);
+  box.innerHTML = '';
+  const items = lists[key] || DATA[key];
+  items.forEach(label => box.appendChild(makeTag(key, label, false)));
+}
+function makeTag(key, label, isNew){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tag' + (sel[key].has(label)?' sel':'') + (isNew?' pop custom':'');
+  b.dataset.key = key; b.dataset.val = label;
+  b.innerHTML = CHK + '<span>'+escapeHtml(label)+'</span>';
+  b.addEventListener('click', () => toggleTag(key, label, b));
+  return b;
+}
+function toggleTag(key, label, el){
+  if(sel[key].has(label)) sel[key].delete(label); else sel[key].add(label);
+  el.classList.toggle('sel');
+  updateProgress();
+}
+function addCustom(key){
+  const inp = $('#add-'+key);
+  const val = (inp.value||'').trim();
+  if(!val) return;
+  if(!lists[key].some(x=>x.toLowerCase()===val.toLowerCase())){
+    lists[key].push(val);
+    sel[key].add(val);
+    const t = makeTag(key, val, true);
+    $('#g-'+key).appendChild(t);
+  } else {
+    sel[key].add(val);
+    const ex = [...$('#g-'+key).children].find(c=>c.dataset.val.toLowerCase()===val.toLowerCase());
+    if(ex){ ex.classList.add('sel','pop'); setTimeout(()=>ex.classList.remove('pop'),360); }
+  }
+  inp.value=''; inp.focus(); updateProgress();
+}
+
+['days','times','skills','interests'].forEach(renderGroup);
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addCustom(b.dataset.add)));
+['skills','interests'].forEach(k=>{
+  $('#add-'+k).addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); addCustom(k);} });
+});
+
+/* ===================== PROGRESS ===================== */
+function updateProgress(){
+  const line = $('#i-line').value.trim();
+  const name = $('#i-name').value.trim();
+  const steps = [
+    !!(line||name),
+    sel.days.size>0,
+    sel.times.size>0,
+    sel.skills.size>0 || sel.interests.size>0
+  ];
+  const done = steps.filter(Boolean).length;
+  const pct = Math.round(done/steps.length*100);
+  $('#pfill').style.width = pct+'%';
+  $('#ppct').textContent = pct+'%';
+  const labels = [
+    'เริ่มจากบอกชื่อของคุณก่อนได้เลย',
+    'ดีมาก! เลือกวันที่คุณสะดวกต่อได้เลย',
+    'อีกนิดเดียว — เลือกช่วงเวลาที่สะดวก',
+    'เกือบครบแล้ว เลือกความรู้/ความสนใจหน่อย',
+    'ครบแล้ว! ตรวจทานแล้วกดส่งได้เลย ✦'
+  ];
+  $('#plabel').textContent = labels[done];
+  // count chips
+  setChip('days'); setChip('times'); setChip('skills'); setChip('interests');
+}
+function setChip(key){
+  const c = $('#cnt-'+key); if(!c) return;
+  const n = sel[key].size;
+  c.textContent = n? ('เลือก '+n) : '';
+  c.classList.toggle('show', n>0);
+}
+['i-line','i-name'].forEach(id=>$('#'+id).addEventListener('input',updateProgress));
+
+/* ===================== SUBMIT FLOW ===================== */
+const form = $('#form'), btn = $('#submit');
+
+function showScreen(which){
+  $('#screen-success').classList.toggle('show', which==='success');
+  $('#screen-error').classList.toggle('show', which==='error');
+  if(which==='success'){ summarize(); fireConfetti(); }
+  if(which){ $('#scroll').scrollTop = 0; }
+}
+function summarize(){
+  const name = $('#i-name').value.trim() || $('#i-line').value.trim() || 'เพื่อนใหม่';
+  $('#success-msg').innerHTML = 'ขอบคุณ <b>'+escapeHtml(name)+'</b> ที่แนะนำตัวนะ! เดี๋ยวเราจะจัดกลุ่มและนัดเวลาให้ลงตัว แล้วเจอกันในคอร์ส';
+}
+
+function collect(){
+  return {
+    line: $('#i-line').value.trim(),
+    name: $('#i-name').value.trim(),
+    days: [...sel.days],
+    times:[...sel.times],
+    skills:[...sel.skills],
+    interests:[...sel.interests],
+    about: $('#i-about').value.trim(),
+    suggest: $('#i-suggest').value.trim()
+  };
+}
+
+function validate(){
+  const line = $('#i-line').value.trim();
+  const name = $('#i-name').value.trim();
+  const ok = !!(line||name);
+  $('#f-name').classList.toggle('invalid', !ok);
+  if(!ok){
+    $('#sec-1').scrollIntoView ? null : null;
+    $('#scroll').scrollTo({top:$('#sec-1').offsetTop-12, behavior:'smooth'});
+    $('#i-name').focus();
+  }
+  return ok;
+}
+
+async function doSubmit(){
+  const payload = collect();
+  try{ localStorage.setItem('inv_pending', JSON.stringify(payload)); }catch(e){}
+  btn.classList.add('loading'); btn.disabled = true;
+  try{
+    if(ENDPOINT){
+      await fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+    } else {
+      await new Promise(r=>setTimeout(r, 1500)); // demo delay
+    }
+    try{ localStorage.removeItem('inv_pending'); }catch(e){}
+    showScreen('success');
+  }catch(err){
+    showScreen('error');
+  }finally{
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+}
+
+form.addEventListener('submit', e=>{ e.preventDefault(); if(validate()) doSubmit(); });
+$('#i-name').addEventListener('input', ()=>{ if($('#i-name').value.trim()||$('#i-line').value.trim()) $('#f-name').classList.remove('invalid'); });
+$('#i-line').addEventListener('input', ()=>{ if($('#i-name').value.trim()||$('#i-line').value.trim()) $('#f-name').classList.remove('invalid'); });
+
+$('#again').addEventListener('click', resetAll);
+$('#retry').addEventListener('click', ()=>{ showScreen(null); doSubmit(); });
+$('#back').addEventListener('click', ()=>showScreen(null));
+
+function resetAll(){
+  showScreen(null);
+  form.reset();
+  ['days','times','skills','interests'].forEach(k=>sel[k].clear());
+  lists.skills=[...DATA.skills]; lists.interests=[...DATA.interests];
+  ['days','times','skills','interests'].forEach(renderGroup);
+  updateProgress();
+  $('#scroll').scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ===================== CONFETTI ===================== */
+function fireConfetti(){
+  const cv = $('#confetti');
+  const host = cv.parentElement;
+  cv.style.display='block';
+  const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(devicePixelRatio||1,2);
+  cv.width = w*dpr; cv.height = h*dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr,dpr);
+  const cs = getComputedStyle(document.body);
+  const cols = [cs.getPropertyValue('--accent').trim()||'#11A06B','#06E08F','#0E1B2E','#F4C430','#7CE0B6','#1E66F5'];
+  const P=[]; const N=120;
+  for(let i=0;i<N;i++){
+    P.push({x:w/2+(Math.random()-.5)*80, y:h*0.42, vx:(Math.random()-.5)*9, vy:-(Math.random()*11+5),
+      g:.28+Math.random()*.12, s:5+Math.random()*7, rot:Math.random()*6.28, vr:(Math.random()-.5)*.35,
+      c:cols[i%cols.length], shape:Math.random()<.5?0:1, life:0});
+  }
+  let raf, t0=performance.now();
+  (function frame(now){
+    const dt=Math.min((now-t0)/16.6,2); t0=now;
+    ctx.clearRect(0,0,w,h); let alive=false;
+    P.forEach(p=>{
+      p.vy+=p.g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt; p.life+=dt;
+      if(p.y<h+30){alive=true;}
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha=Math.max(0,1-p.life/150); ctx.fillStyle=p.c;
+      if(p.shape===0) ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);
+      else { ctx.beginPath(); ctx.arc(0,0,p.s/2,0,6.28); ctx.fill(); }
+      ctx.restore();
+    });
+    if(alive) raf=requestAnimationFrame(frame); else { cv.style.display='none'; ctx.clearRect(0,0,w,h); }
+  })(t0);
+}
+
+/* ===================== UTILS ===================== */
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ===================== REVIEW CHROME ===================== */
+function applyReviewMode(){
+  if(!REVIEW){
+    document.body.classList.remove('reviewing');
+    document.body.classList.add('deploy');
+    document.body.dataset.theme = DEFAULT_THEME;
+    document.querySelector('meta[name=theme-color]').setAttribute('content',
+      DEFAULT_THEME==='b' ? '#11A06B' : DEFAULT_THEME==='c' ? '#0A1530' : '#0E1B2E');
+  }
+}
+applyReviewMode();
+
+if(REVIEW){
+  $('#seg-theme').addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    document.body.dataset.theme = b.dataset.t;
+    [...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));
+  });
+  $('#seg-state').addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    [...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));
+    const s=b.dataset.s;
+    if(s==='form') showScreen(null);
+    else showScreen(s);
+  });
+}
+
+updateProgress();
+</script>
+</body>
+</html>
